@@ -1,0 +1,109 @@
+type,run,test,idx,total,event,planned_ms,planned_local,actual_ms,actual_local,delta_ms,since_dial_s,call_state,number_seen,number_src,sim,method,audio_mode,screen,locked,charging,plugged,battery_pct,power_save,doze,wl,pid,note
+EVENT,,,0,0,watcher_start,,,1793613600000,2026-11-02 10:00:00.000,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,"sources=cb+bc sims=0: default SIM (Android decides) / 1: phone account ""SIM1"""
+PLAN,C2,P4-3,1,10,plan_call,1793613720000,2026-11-02 10:02:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,1,10,alarm_fired,1793613720000,2026-11-02 10:02:00.000,1793613720187,2026-11-02 10:02:00.187,187,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,1,10,dial_request,1793613720000,2026-11-02 10:02:00.000,1793613720192,2026-11-02 10:02:00.192,192,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,1,0,hangup_plan,1793613750192,2026-11-02 10:02:30.192,1793613720197,2026-11-02 10:02:00.197,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,1,10,dial_result,,,1793613720587,2026-11-02 10:02:00.587,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793613721487,2026-11-02 10:02:01.487,,1.3,OFFHOOK,,,,,IN_COMMUNICATION,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793613721687,2026-11-02 10:02:01.687,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793613750192,2026-11-02 10:02:30.192,1793613750252,2026-11-02 10:02:30.252,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793613750892,2026-11-02 10:02:30.892,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793613750892,2026-11-02 10:02:30.892,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793613753392,2026-11-02 10:02:33.392,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,2,10,plan_call,1793613840000,2026-11-02 10:04:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,2,10,alarm_fired,1793613840000,2026-11-02 10:04:00.000,1793613840194,2026-11-02 10:04:00.194,194,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,2,10,dial_request,1793613840000,2026-11-02 10:04:00.000,1793613840199,2026-11-02 10:04:00.199,199,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,2,0,hangup_plan,1793613870199,2026-11-02 10:04:30.199,1793613840204,2026-11-02 10:04:00.204,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,2,10,dial_result,,,1793613840594,2026-11-02 10:04:00.594,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793613841494,2026-11-02 10:04:01.494,,1.3,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793613841694,2026-11-02 10:04:01.694,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793613870199,2026-11-02 10:04:30.199,1793613870259,2026-11-02 10:04:30.259,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793613870899,2026-11-02 10:04:30.899,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793613870899,2026-11-02 10:04:30.899,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793613873399,2026-11-02 10:04:33.399,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,3,10,plan_call,1793613960000,2026-11-02 10:06:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,3,10,alarm_fired,1793613960000,2026-11-02 10:06:00.000,1793613960201,2026-11-02 10:06:00.201,201,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,3,10,dial_request,1793613960000,2026-11-02 10:06:00.000,1793613960206,2026-11-02 10:06:00.206,206,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,3,0,hangup_plan,1793613990206,2026-11-02 10:06:30.206,1793613960211,2026-11-02 10:06:00.211,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,3,10,dial_result,,,1793613960601,2026-11-02 10:06:00.601,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793613961501,2026-11-02 10:06:01.501,,1.3,OFFHOOK,,,,,IN_COMMUNICATION,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793613961701,2026-11-02 10:06:01.701,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793613990206,2026-11-02 10:06:30.206,1793613990266,2026-11-02 10:06:30.266,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793613990906,2026-11-02 10:06:30.906,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793613990906,2026-11-02 10:06:30.906,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793613993406,2026-11-02 10:06:33.406,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,4,10,plan_call,1793614080000,2026-11-02 10:08:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,4,10,alarm_fired,1793614080000,2026-11-02 10:08:00.000,1793614080208,2026-11-02 10:08:00.208,208,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,4,10,dial_request,1793614080000,2026-11-02 10:08:00.000,1793614080213,2026-11-02 10:08:00.213,213,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,4,0,hangup_plan,1793614110213,2026-11-02 10:08:30.213,1793614080218,2026-11-02 10:08:00.218,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,4,10,dial_result,,,1793614080608,2026-11-02 10:08:00.608,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614081508,2026-11-02 10:08:01.508,,1.3,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614081708,2026-11-02 10:08:01.708,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614110213,2026-11-02 10:08:30.213,1793614110273,2026-11-02 10:08:30.273,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614110913,2026-11-02 10:08:30.913,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614110913,2026-11-02 10:08:30.913,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614113413,2026-11-02 10:08:33.413,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,5,10,plan_call,1793614200000,2026-11-02 10:10:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,5,10,alarm_fired,1793614200000,2026-11-02 10:10:00.000,1793614200215,2026-11-02 10:10:00.215,215,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,5,10,dial_request,1793614200000,2026-11-02 10:10:00.000,1793614200220,2026-11-02 10:10:00.220,220,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,5,0,hangup_plan,1793614230220,2026-11-02 10:10:30.220,1793614200225,2026-11-02 10:10:00.225,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,5,10,dial_result,,,1793614200615,2026-11-02 10:10:00.615,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614201515,2026-11-02 10:10:01.515,,1.3,OFFHOOK,,,,,IN_COMMUNICATION,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614201715,2026-11-02 10:10:01.715,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614230220,2026-11-02 10:10:30.220,1793614230280,2026-11-02 10:10:30.280,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614230920,2026-11-02 10:10:30.920,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614230920,2026-11-02 10:10:30.920,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614233420,2026-11-02 10:10:33.420,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,6,10,plan_call,1793614320000,2026-11-02 10:12:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,6,10,alarm_fired,1793614320000,2026-11-02 10:12:00.000,1793614320222,2026-11-02 10:12:00.222,222,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,6,10,dial_request,1793614320000,2026-11-02 10:12:00.000,1793614320227,2026-11-02 10:12:00.227,227,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,6,0,hangup_plan,1793614350227,2026-11-02 10:12:30.227,1793614320232,2026-11-02 10:12:00.232,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,6,10,dial_result,,,1793614320622,2026-11-02 10:12:00.622,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614321522,2026-11-02 10:12:01.522,,1.3,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614321722,2026-11-02 10:12:01.722,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614350227,2026-11-02 10:12:30.227,1793614350287,2026-11-02 10:12:30.287,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614350927,2026-11-02 10:12:30.927,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614350927,2026-11-02 10:12:30.927,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614353427,2026-11-02 10:12:33.427,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,7,10,plan_call,1793614440000,2026-11-02 10:14:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,7,10,alarm_fired,1793614440000,2026-11-02 10:14:00.000,1793614440229,2026-11-02 10:14:00.229,229,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,7,10,dial_request,1793614440000,2026-11-02 10:14:00.000,1793614440234,2026-11-02 10:14:00.234,234,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,7,0,hangup_plan,1793614470234,2026-11-02 10:14:30.234,1793614440239,2026-11-02 10:14:00.239,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,7,10,dial_result,,,1793614440629,2026-11-02 10:14:00.629,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver ERROR SecurityException: invented failure for the test
+PLAN,C2,P4-3,8,10,plan_call,1793614560000,2026-11-02 10:16:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,8,10,alarm_fired,1793614560000,2026-11-02 10:16:00.000,1793614560236,2026-11-02 10:16:00.236,236,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,8,10,dial_request,1793614560000,2026-11-02 10:16:00.000,1793614560241,2026-11-02 10:16:00.241,241,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,8,0,hangup_plan,1793614590241,2026-11-02 10:16:30.241,1793614560246,2026-11-02 10:16:00.246,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,8,10,dial_result,,,1793614560636,2026-11-02 10:16:00.636,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614561536,2026-11-02 10:16:01.536,,1.3,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614561736,2026-11-02 10:16:01.736,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614590241,2026-11-02 10:16:30.241,1793614590301,2026-11-02 10:16:30.301,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614590941,2026-11-02 10:16:30.941,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614590941,2026-11-02 10:16:30.941,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614593441,2026-11-02 10:16:33.441,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,9,10,plan_call,1793614680000,2026-11-02 10:18:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,9,10,alarm_fired,1793614680000,2026-11-02 10:18:00.000,1793614680243,2026-11-02 10:18:00.243,243,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,9,10,dial_request,1793614680000,2026-11-02 10:18:00.000,1793614680248,2026-11-02 10:18:00.248,248,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,9,0,hangup_plan,1793614710248,2026-11-02 10:18:30.248,1793614680253,2026-11-02 10:18:00.253,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,9,10,dial_result,,,1793614680643,2026-11-02 10:18:00.643,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614681543,2026-11-02 10:18:01.543,,1.3,OFFHOOK,,,,,IN_COMMUNICATION,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614681743,2026-11-02 10:18:01.743,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614710248,2026-11-02 10:18:30.248,1793614710308,2026-11-02 10:18:30.308,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614721948,2026-11-02 10:18:41.948,,41.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614721948,2026-11-02 10:18:41.948,,41.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=40.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614713448,2026-11-02 10:18:33.448,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+PLAN,C2,P4-3,10,10,plan_call,1793614800000,2026-11-02 10:20:00.000,1793613660000,2026-11-02 10:01:00.000,,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,
+DIAL,C2,P4-3,10,10,alarm_fired,1793614800000,2026-11-02 10:20:00.000,1793614800250,2026-11-02 10:20:00.250,250,,,,,,direct_telecom,,off,true,false,none,80,false,false,,4242,drift_s=+0.2
+DIAL,C2,P4-3,10,10,dial_request,1793614800000,2026-11-02 10:20:00.000,1793614800255,2026-11-02 10:20:00.255,255,,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,source=alarm length=30s
+HANGUP,C2,P4-3,10,0,hangup_plan,1793614830255,2026-11-02 10:20:30.255,1793614800260,2026-11-02 10:20:00.260,,,,,,,,,off,true,false,none,80,false,false,,4242,armed
+DIAL,C2,P4-3,10,10,dial_result,,,1793614800650,2026-11-02 10:20:00.650,,0.4,,..4321,,sim0,direct_telecom,,off,true,false,none,80,false,false,,4242,via=receiver placeCall_returned_without_error
+STATE,C2,P4-3,0,0,state_change,,,1793614801550,2026-11-02 10:20:01.550,,1.3,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,C2,P4-3,0,0,state_dup,,,1793614801750,2026-11-02 10:20:01.750,,1.5,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=bc prev=OFFHOOK
+HANGUP,C2,P4-3,0,0,hangup_timer,1793614830255,2026-11-02 10:20:30.255,1793614830315,2026-11-02 10:20:30.315,60,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,C2,P4-3,0,0,state_change,,,1793614830955,2026-11-02 10:20:30.955,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,C2,P4-3,0,0,call_end,,,1793614830955,2026-11-02 10:20:30.955,,30.7,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,prev=OFFHOOK offhook_to_idle_s=29.4
+HANGUP,C2,P4-3,0,0,post_hangup_timer_check,,,1793614833455,2026-11-02 10:20:33.455,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,state_3s_after=IDLE
+REFUSED,C3,P4-6,1,1,refused_ui,,,1793616600000,2026-11-02 10:50:00.000,,,,..9999,,,direct_telecom,,off,true,false,none,80,false,false,,4242,number is not the peer number
+REFUSED,,P4-6,0,0,refused_schedule,,,1793616620000,2026-11-02 10:50:20.000,,,,..9999,,,direct_telecom,,off,true,false,none,80,false,false,,4242,number is not the peer number
+EVENT,,,0,0,csv_exported,,,1793617200000,2026-11-02 11:00:00.000,,,,,,,,,off,true,false,none,80,false,false,,4242,file=fleetpoc-phase45-SYNTHETIC.csv

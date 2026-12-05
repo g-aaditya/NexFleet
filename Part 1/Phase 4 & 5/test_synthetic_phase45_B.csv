@@ -1,0 +1,100 @@
+type,run,test,idx,total,event,planned_ms,planned_local,actual_ms,actual_local,delta_ms,since_dial_s,call_state,number_seen,number_src,sim,method,audio_mode,screen,locked,charging,plugged,battery_pct,power_save,doze,wl,pid,note
+EVENT,,,0,0,watcher_start,,,1793613600000,2026-11-02 10:00:00.000,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,sources=cb+bc sims=0: default SIM
+STATE,I1,P4-3,0,0,state_change,,,1793613722787,2026-11-02 10:02:02.787,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I1,P4-3,0,0,state_dup,,,1793613723087,2026-11-02 10:02:03.087,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I1,P4-3,0,0,state_change,,,1793613729187,2026-11-02 10:02:09.187,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I1,P4-3,0,0,incoming_connected,,,1793613729187,2026-11-02 10:02:09.187,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I1,P4-3,0,0,state_change,,,1793613751192,2026-11-02 10:02:31.192,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I1,P4-3,0,0,call_end,,,1793613751192,2026-11-02 10:02:31.192,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+STATE,I2,P4-3,0,0,state_change,,,1793613842794,2026-11-02 10:04:02.794,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I2,P4-3,0,0,state_dup,,,1793613843094,2026-11-02 10:04:03.094,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I2,P4-3,0,0,state_change,,,1793613849194,2026-11-02 10:04:09.194,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I2,P4-3,0,0,incoming_connected,,,1793613849194,2026-11-02 10:04:09.194,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I2,P4-3,0,0,state_change,,,1793613871199,2026-11-02 10:04:31.199,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I2,P4-3,0,0,call_end,,,1793613871199,2026-11-02 10:04:31.199,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+STATE,I3,P4-3,0,0,state_change,,,1793613962801,2026-11-02 10:06:02.801,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I3,P4-3,0,0,state_dup,,,1793613963101,2026-11-02 10:06:03.101,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I3,P4-3,0,0,state_change,,,1793613991206,2026-11-02 10:06:31.206,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I3,P4-3,0,0,call_end,,,1793613991206,2026-11-02 10:06:31.206,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=RINGING ring_to_idle_s=28.4
+STATE,I4,P4-3,0,0,state_change,,,1793614082808,2026-11-02 10:08:02.808,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I4,P4-3,0,0,state_dup,,,1793614083108,2026-11-02 10:08:03.108,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I4,P4-3,0,0,state_change,,,1793614089208,2026-11-02 10:08:09.208,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I4,P4-3,0,0,incoming_connected,,,1793614089208,2026-11-02 10:08:09.208,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I4,P4-3,0,0,state_change,,,1793614111213,2026-11-02 10:08:31.213,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I4,P4-3,0,0,call_end,,,1793614111213,2026-11-02 10:08:31.213,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+STATE,I5,P4-3,0,0,state_change,,,1793614202815,2026-11-02 10:10:02.815,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I5,P4-3,0,0,state_dup,,,1793614203115,2026-11-02 10:10:03.115,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I5,P4-3,0,0,state_change,,,1793614209215,2026-11-02 10:10:09.215,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I5,P4-3,0,0,incoming_connected,,,1793614209215,2026-11-02 10:10:09.215,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I5,P4-3,0,0,state_change,,,1793614231220,2026-11-02 10:10:31.220,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I5,P4-3,0,0,call_end,,,1793614231220,2026-11-02 10:10:31.220,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+STATE,I6,P4-3,0,0,state_change,,,1793614322822,2026-11-02 10:12:02.822,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I6,P4-3,0,0,state_dup,,,1793614323122,2026-11-02 10:12:03.122,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I6,P4-3,0,0,state_change,,,1793614351227,2026-11-02 10:12:31.227,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I6,P4-3,0,0,call_end,,,1793614351227,2026-11-02 10:12:31.227,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=RINGING ring_to_idle_s=28.4
+STATE,I7,P4-3,0,0,state_change,,,1793614562836,2026-11-02 10:16:02.836,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I7,P4-3,0,0,state_dup,,,1793614563136,2026-11-02 10:16:03.136,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I7,P4-3,0,0,state_change,,,1793614569236,2026-11-02 10:16:09.236,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I7,P4-3,0,0,incoming_connected,,,1793614569236,2026-11-02 10:16:09.236,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I7,P4-3,0,0,state_change,,,1793614591241,2026-11-02 10:16:31.241,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I7,P4-3,0,0,call_end,,,1793614591241,2026-11-02 10:16:31.241,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+STATE,I8,P4-3,0,0,state_change,,,1793614682843,2026-11-02 10:18:02.843,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I8,P4-3,0,0,state_dup,,,1793614683143,2026-11-02 10:18:03.143,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I8,P4-3,0,0,state_change,,,1793614722248,2026-11-02 10:18:42.248,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I8,P4-3,0,0,call_end,,,1793614722248,2026-11-02 10:18:42.248,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=RINGING ring_to_idle_s=39.4
+STATE,I9,P4-3,0,0,state_change,,,1793614802850,2026-11-02 10:20:02.850,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+STATE,I9,P4-3,0,0,state_dup,,,1793614803150,2026-11-02 10:20:03.150,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=bc prev=RINGING
+STATE,I9,P4-3,0,0,state_change,,,1793614809250,2026-11-02 10:20:09.250,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I9,P4-3,0,0,incoming_connected,,,1793614809250,2026-11-02 10:20:09.250,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=6.4
+STATE,I9,P4-3,0,0,state_change,,,1793614831255,2026-11-02 10:20:31.255,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I9,P4-3,0,0,call_end,,,1793614831255,2026-11-02 10:20:31.255,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=28.4 offhook_to_idle_s=22.0
+EVENT,,P5-T1,0,0,window_open,,,1793617600000,2026-11-02 11:06:40.000,,,,..4321,,,,,off,true,false,none,80,false,false,,4242,window=11:06:40-11:11:40 (5min) expected_length=30s safety_at=60s policy=window_only
+STATE,I10,P5-T1,0,0,state_change,,,1793617620000,2026-11-02 11:07:00.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+ANSWER,I10,P5-T1,0,0,accept_ringing_call,1793617623000,2026-11-02 11:07:03.000,1793617623050,2026-11-02 11:07:03.050,50,,RINGING,,,,,,off,true,false,none,80,false,false,decision10s,4242,result=accept_issued ring_to_accept_s=3.1 number_UNREADABLE_answered_on_window_only policy=window_only
+STATE,I10,P5-T1,0,0,state_change,,,1793617623600,2026-11-02 11:07:03.600,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I10,P5-T1,0,0,incoming_connected,,,1793617623600,2026-11-02 11:07:03.600,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=3.6
+HANGUP,I10,P5-T1,0,0,safety_plan,1793617683600,2026-11-02 11:08:03.600,1793617623600,2026-11-02 11:07:03.600,,,,,,,,,off,true,false,none,80,false,false,,4242,armed length=30s+30s
+STATE,I10,P5-T1,0,0,state_change,,,1793617653600,2026-11-02 11:07:33.600,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I10,P5-T1,0,0,call_end,,,1793617653600,2026-11-02 11:07:33.600,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=33.6 offhook_to_idle_s=30.0
+HANGUP,I10,P5-T1,0,0,safety_cancelled_call_ended,,,1793617653600,2026-11-02 11:07:33.600,,,,,,,,,off,true,false,none,80,false,false,,4242,safety_timer_was_pending=true
+STATE,I11,P5-T1,0,0,state_change,,,1793617680000,2026-11-02 11:08:00.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+ANSWER,I11,P5-T1,0,0,accept_ringing_call,1793617683000,2026-11-02 11:08:03.000,1793617683050,2026-11-02 11:08:03.050,50,,RINGING,,,,,,off,true,false,none,80,false,false,decision10s,4242,result=accept_issued ring_to_accept_s=3.1 number_UNREADABLE_answered_on_window_only policy=window_only
+STATE,I11,P5-T1,0,0,state_change,,,1793617683600,2026-11-02 11:08:03.600,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I11,P5-T1,0,0,incoming_connected,,,1793617683600,2026-11-02 11:08:03.600,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=3.6
+HANGUP,I11,P5-T1,0,0,safety_plan,1793617743600,2026-11-02 11:09:03.600,1793617683600,2026-11-02 11:08:03.600,,,,,,,,,off,true,false,none,80,false,false,,4242,armed length=30s+30s
+STATE,I11,P5-T1,0,0,state_change,,,1793617713600,2026-11-02 11:08:33.600,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I11,P5-T1,0,0,call_end,,,1793617713600,2026-11-02 11:08:33.600,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=33.6 offhook_to_idle_s=30.0
+HANGUP,I11,P5-T1,0,0,safety_cancelled_call_ended,,,1793617713600,2026-11-02 11:08:33.600,,,,,,,,,off,true,false,none,80,false,false,,4242,safety_timer_was_pending=true
+STATE,I12,P5-T1,0,0,state_change,,,1793617740000,2026-11-02 11:09:00.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+ANSWER,I12,P5-T1,0,0,accept_ringing_call,1793617743000,2026-11-02 11:09:03.000,1793617743050,2026-11-02 11:09:03.050,50,,RINGING,,,,,,off,true,false,none,80,false,false,decision10s,4242,result=accept_issued ring_to_accept_s=3.1 number_UNREADABLE_answered_on_window_only policy=window_only
+STATE,I12,P5-T1,0,0,state_change,,,1793617743600,2026-11-02 11:09:03.600,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I12,P5-T1,0,0,incoming_connected,,,1793617743600,2026-11-02 11:09:03.600,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=3.6
+HANGUP,I12,P5-T1,0,0,safety_plan,1793617803600,2026-11-02 11:10:03.600,1793617743600,2026-11-02 11:09:03.600,,,,,,,,,off,true,false,none,80,false,false,,4242,armed length=30s+30s
+STATE,I12,P5-T1,0,0,state_change,,,1793617773600,2026-11-02 11:09:33.600,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I12,P5-T1,0,0,call_end,,,1793617773600,2026-11-02 11:09:33.600,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=33.6 offhook_to_idle_s=30.0
+HANGUP,I12,P5-T1,0,0,safety_cancelled_call_ended,,,1793617773600,2026-11-02 11:09:33.600,,,,,,,,,off,true,false,none,80,false,false,,4242,safety_timer_was_pending=true
+STATE,I13,P5-T2,0,0,state_change,,,1793618600000,2026-11-02 11:23:20.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+IGNORE,I13,P5-T2,0,0,ignore_outside_window,1793618600000,2026-11-02 11:23:20.000,1793618600040,2026-11-02 11:23:20.040,40,,RINGING,,,,,,off,true,false,none,80,false,false,,4242,invented
+STATE,I13,P5-T2,0,0,state_change,,,1793618630000,2026-11-02 11:23:50.000,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I13,P5-T2,0,0,call_end,,,1793618630000,2026-11-02 11:23:50.000,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=RINGING ring_to_idle_s=30.0
+STATE,I14,P5-T2,0,0,state_change,,,1793618660000,2026-11-02 11:24:20.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+IGNORE,I14,P5-T2,0,0,ignore_outside_window,1793618660000,2026-11-02 11:24:20.000,1793618660040,2026-11-02 11:24:20.040,40,,RINGING,,,,,,off,true,false,none,80,false,false,,4242,invented
+STATE,I14,P5-T2,0,0,state_change,,,1793618690000,2026-11-02 11:24:50.000,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I14,P5-T2,0,0,call_end,,,1793618690000,2026-11-02 11:24:50.000,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=RINGING ring_to_idle_s=30.0
+STATE,I15,P5-T3,0,0,state_change,,,1793618900000,2026-11-02 11:28:20.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+ANSWER,I15,P5-T3,0,0,accept_ringing_call,1793618903000,2026-11-02 11:28:23.000,1793618903050,2026-11-02 11:28:23.050,50,,RINGING,,,,,,off,true,false,none,80,false,false,decision10s,4242,result=accept_issued ring_to_accept_s=3.1 number_UNREADABLE_answered_on_window_only policy=window_only
+STATE,I15,P5-T3,0,0,state_change,,,1793618903600,2026-11-02 11:28:23.600,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I15,P5-T3,0,0,incoming_connected,,,1793618903600,2026-11-02 11:28:23.600,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=3.6
+HANGUP,I15,P5-T3,0,0,safety_plan,1793618963600,2026-11-02 11:29:23.600,1793618903600,2026-11-02 11:28:23.600,,,,,,,,,off,true,false,none,80,false,false,,4242,armed length=30s+30s
+STATE,I15,P5-T3,0,0,state_change,,,1793618933600,2026-11-02 11:28:53.600,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I15,P5-T3,0,0,call_end,,,1793618933600,2026-11-02 11:28:53.600,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=33.6 offhook_to_idle_s=30.0
+HANGUP,I15,P5-T3,0,0,safety_cancelled_call_ended,,,1793618933600,2026-11-02 11:28:53.600,,,,,,,,,off,true,false,none,80,false,false,,4242,safety_timer_was_pending=true
+STATE,I16,P5-T6,0,0,state_change,,,1793619100000,2026-11-02 11:31:40.000,,,RINGING,,,,,RINGTONE,off,true,false,none,80,false,false,,4242,src=cb prev=IDLE
+ANSWER,I16,P5-T6,0,0,accept_ringing_call,1793619103000,2026-11-02 11:31:43.000,1793619103040,2026-11-02 11:31:43.040,40,,RINGING,,,,,,off,true,false,none,80,false,false,,4242,result=accept_issued ring_to_accept_s=3.0 number_UNREADABLE_answered_on_window_only policy=window_only
+STATE,I16,P5-T6,0,0,state_change,,,1793619103500,2026-11-02 11:31:43.500,,,OFFHOOK,,,,,IN_CALL,off,true,false,none,80,false,false,,4242,src=cb prev=RINGING
+EVENT,I16,P5-T6,0,0,incoming_connected,,,1793619103500,2026-11-02 11:31:43.500,,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,ring_to_offhook_s=3.5
+HANGUP,I16,P5-T6,0,0,safety_plan,1793619163500,2026-11-02 11:32:43.500,1793619103500,2026-11-02 11:31:43.500,,,,,,,,,off,true,false,none,80,false,false,,4242,armed length=30s+30s
+HANGUP,I16,P5-T6,0,0,safety_timer,1793619163500,2026-11-02 11:32:43.500,1793619163620,2026-11-02 11:32:43.620,120,,OFFHOOK,,,,,,off,true,false,none,80,false,false,,4242,state_before=OFFHOOK endCall_returned_true
+STATE,I16,P5-T6,0,0,state_change,,,1793619164100,2026-11-02 11:32:44.100,,,IDLE,,,,,NORMAL,off,true,false,none,80,false,false,,4242,src=cb prev=OFFHOOK
+EVENT,I16,P5-T6,0,0,call_end,,,1793619164100,2026-11-02 11:32:44.100,,,IDLE,,,,,,off,true,false,none,80,false,false,,4242,prev=OFFHOOK ring_to_idle_s=64.1 offhook_to_idle_s=60.6
+EVENT,,,0,0,csv_exported,,,1793619800000,2026-11-02 11:43:20.000,,,,,,,,,off,true,false,none,80,false,false,,4242,file=fleetpoc-phase45-SYNTHETIC.csv

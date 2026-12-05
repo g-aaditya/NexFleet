@@ -1,0 +1,9 @@
+<!--
+  2.1-diag manifest change: ONE new line.
+  Add it next to the other <uses-permission .../> lines, above the <application ...> tag.
+  Everything else in AndroidManifest.xml stays exactly as in Phase 2.
+-->
+
+    <!-- Lets the diagnostic build hold a partial wake lock (only when you tap "Start service - WITH wake lock").
+         Normal permission: Android grants it automatically, no dialog. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />

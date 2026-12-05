@@ -1,0 +1,55 @@
+<!--
+  PHASE 4+5 manifest additions. Do NOT replace your whole AndroidManifest.xml.
+  Everything from Phase 2, 2.1-diag and Phase 3 stays, INCLUDING the exact-alarm line you have now
+  (build 6 = USE_EXACT_ALARM only: do not change it, do not add SCHEDULE_EXACT_ALARM).
+  The Phase 2 manifest already has CALL_PHONE, ANSWER_PHONE_CALLS, READ_PHONE_STATE, POST_NOTIFICATIONS, SYSTEM_ALERT_WINDOW,
+  FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE. Check that they are still there; add nothing twice.
+  BLOCK 1 goes inside <manifest>, above <application>.   BLOCK 2 goes inside <application>, below the KeepAwakeService entry.
+-->
+
+<!-- ===== BLOCK 1: two new permissions ===== -->
+
+    <!-- Phase 4 variant 2 only (full-screen notification). A normal permission; on Android 14+ the user may have to allow it. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Phase 5 optional test T3b only: can the caller's number be read with it? It is DECLARED here but nothing asks for it
+         until you tap "Ask for Call-log permission" on Phone B. Until then it is not granted, so test T3 runs without it. -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+
+
+<!-- ===== BLOCK 2: receiver, two services, two activities ===== -->
+
+        <receiver
+            android:name=".CallAlarmReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".CallWatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Phase 4/5 test: logs call states and hosts the expected-call auto-answer while the screen is off" />
+        </service>
+
+        <service
+            android:name=".CallPlaceService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Phase 4 test variant: places a test call to the peer phone from a short foreground service" />
+        </service>
+
+        <activity
+            android:name=".CallTestActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CallActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />

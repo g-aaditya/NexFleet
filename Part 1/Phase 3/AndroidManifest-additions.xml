@@ -1,0 +1,35 @@
+<!--
+  PHASE 3 manifest additions. Do NOT replace your whole AndroidManifest.xml.
+  Everything from Phase 2 and 2.1-diag stays (including the FleetService entry and the WAKE_LOCK line).
+  BLOCK 1 goes inside <manifest>, above <application>.   BLOCK 2 goes inside <application>, below the FleetService entry.
+  BLOCK 3 is ONLY for the Variant B build (later, see PHASE3_GUIDE.md step 9).
+-->
+
+<!-- ===== BLOCK 1: permission (add only if this exact line is not already there from 2.1-diag) ===== -->
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+
+<!-- ===== BLOCK 2: receiver and K2 service ===== -->
+
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".KeepAwakeService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Phase 3 test K2: keeps a 60-second tick running with a renewed wake lock while the screen is off" />
+        </service>
+
+
+<!-- ===== BLOCK 3: Variant B only (NOT in the normal Variant A build) =====
+  In Variant B you REMOVE this line from BLOCK 1 of the Phase 2 manifest:
+      <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+  and ADD this one instead:
+      <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  Do not declare both in the same build: then you would not know which one produced the result.
+-->

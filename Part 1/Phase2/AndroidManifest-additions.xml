@@ -1,0 +1,45 @@
+<!--
+  PHASE 2 manifest additions. Do NOT replace your whole AndroidManifest.xml.
+  Add BLOCK 1 inside <manifest>, ABOVE the <application ...> line.
+  Add BLOCK 2 inside <application>, BELOW the closing </activity> line.
+-->
+
+<!-- ===== BLOCK 1: permissions ===== -->
+
+    <!-- Phone calls (runtime permissions): used from Phase 4 onward -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Notification for the foreground service (runtime permission on Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Exact alarms (special access, user grants it in Alarms & reminders) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- Lets the app show the "always run in background?" dialog -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Usage access (special access; the user grants it in Settings, not in a dialog) -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Display over other apps (fallback) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+
+<!-- ===== BLOCK 2: the service ===== -->
+
+        <service
+            android:name=".FleetService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Phase 2 test: keeps a heartbeat log running while the screen is off" />
+        </service>

@@ -1,0 +1,274 @@
+package com.fleetpoc.test
+
+import android.app.ActivityManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.app.usage.UsageStatsManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ServiceInfo
+import android.os.BatteryManager
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.PowerManager
+import android.os.Process
+import android.os.SystemClock
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import java.util.Locale
+
+/**
+ * Phase 2 diagnostic build (2.1-diag).
+ *
+ * UNCHANGED from 2.0: the heartbeat is still Handler.postDelayed(60 s) on the main Looper,
+ * START_NOT_STICKY, foreground type specialUse.
+ *
+ * NEW (instrumentation only, it does not change when ticks are scheduled):
+ *  - each tick also logs the UPTIME delta (clock that stops while the CPU sleeps) next to the
+ *    ELAPSED delta (clock that keeps running). gap - up = estimated seconds the CPU was suspended.
+ *  - charging, light Doze, deep Doze, power-save, app standby bucket, background-restricted, wake lock state.
+ *  - EVENT lines for screen on/off, power connected/disconnected, Doze and power-save changes.
+ *
+ * NEW (the one experiment variable): an optional PARTIAL wake lock, chosen by which Start button you tap.
+ */
+class FleetService : Service() {
+
+    companion object {
+        const val BUILD = "2.1-diag"
+        const val EXTRA_WAKELOCK = "wakelock"
+
+        private const val CHANNEL_ID = "fleetpoc_service"
+        private const val NOTIFICATION_ID = 1001
+        private const val TICK_MS = 60_000L
+        private const val WAKELOCK_TIMEOUT_MS = 90 * 60 * 1000L // safety net: released automatically after 90 minutes
+
+        // Android's action string for light Doze changes (written as text so the build does not depend on the constant).
+        private const val ACTION_LIGHT_IDLE = "android.os.action.LIGHT_DEVICE_IDLE_MODE_CHANGED"
+
+        @Volatile var running: Boolean = false
+        @Volatile var startedAtText: String = ""
+        @Volatile var ticks: Int = 0
+        @Volatile var wakeLockMode: String = "OFF"
+
+        fun start(context: Context, withWakeLock: Boolean) {
+            val intent = Intent(context, FleetService::class.java).putExtra(EXTRA_WAKELOCK, withWakeLock)
+            ContextCompat.startForegroundService(context, intent)
+        }
+
+        fun stop(context: Context) {
+            context.stopService(Intent(context, FleetService::class.java))
+        }
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var lastTickElapsed = 0L
+    private var lastTickUptime = 0L
+    private var firstStart = true
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var receiverRegistered = false
+
+    private val tick = object : Runnable {
+        override fun run() {
+            try {
+                ticks++
+                val nowElapsed = SystemClock.elapsedRealtime()
+                val nowUptime = SystemClock.uptimeMillis()
+                val gap = if (lastTickElapsed == 0L) 0.0 else (nowElapsed - lastTickElapsed) / 1000.0
+                val up = if (lastTickUptime == 0L) 0.0 else (nowUptime - lastTickUptime) / 1000.0
+                lastTickElapsed = nowElapsed
+                lastTickUptime = nowUptime
+                val susp = if (gap > up) gap - up else 0.0
+
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                val screen = if (pm.isInteractive) "on" else "off"
+                val bm = getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+                val wl = if (wakeLock?.isHeld == true) "held" else "none"
+
+                LogStore.append(
+                    this@FleetService,
+                    "SERVICE tick #$ticks pid=${Process.myPid()} gap=${f(gap)}s up=${f(up)}s susp=${f(susp)}s " +
+                        "screen=$screen idle=${pm.isDeviceIdleMode} light=${lightIdle(pm)} chg=${bm.isCharging} " +
+                        "ps=${pm.isPowerSaveMode} bucket=${bucket()} bgr=${bgRestricted()} wl=$wl"
+                )
+            } catch (e: Exception) {
+                LogStore.append(this@FleetService, "SERVICE tick #$ticks logging error: ${e.javaClass.simpleName}: ${e.message}")
+            } finally {
+                // Same as 2.0: the next tick is scheduled 60 s after this one finished running.
+                handler.postDelayed(this, TICK_MS)
+            }
+        }
+    }
+
+    private val eventReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            try {
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                val what = when (intent.action) {
+                    Intent.ACTION_SCREEN_ON -> "screen_on"
+                    Intent.ACTION_SCREEN_OFF -> "screen_off"
+                    Intent.ACTION_POWER_CONNECTED -> "power_connected"
+                    Intent.ACTION_POWER_DISCONNECTED -> "power_disconnected"
+                    PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED -> "doze_deep_changed idle=${pm.isDeviceIdleMode}"
+                    PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> "powersave_changed ps=${pm.isPowerSaveMode}"
+                    ACTION_LIGHT_IDLE -> "doze_light_changed light=${lightIdle(pm)}"
+                    else -> intent.action ?: "unknown"
+                }
+                LogStore.append(this@FleetService, "EVENT $what (logged when delivered)")
+            } catch (e: Exception) {
+                LogStore.append(this@FleetService, "EVENT error: ${e.javaClass.simpleName}")
+            }
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (firstStart) {
+            firstStart = false
+            showForegroundNotification()
+            running = true
+            ticks = 0
+            startedAtText = java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(java.util.Date())
+
+            val wantWakeLock = intent?.getBooleanExtra(EXTRA_WAKELOCK, false) ?: false
+            acquireWakeLockIfWanted(wantWakeLock)
+            registerEvents()
+
+            val bm = getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+            LogStore.append(
+                this,
+                "SERVICE started build=$BUILD pid=${Process.myPid()} charging=${bm.isCharging} " +
+                    "wakelock=$wakeLockMode (tick every ${TICK_MS / 1000}s)"
+            )
+            handler.post(tick)
+        }
+        return START_NOT_STICKY
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        LogStore.append(this, "SERVICE onTaskRemoved: app was swiped out of Recents (service not stopped by us)")
+        super.onTaskRemoved(rootIntent)
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacks(tick)
+        if (receiverRegistered) {
+            try { unregisterReceiver(eventReceiver) } catch (e: Exception) { /* ignore */ }
+            receiverRegistered = false
+        }
+        val wasHeld = wakeLock?.isHeld == true
+        try { if (wasHeld) wakeLock?.release() } catch (e: Exception) { /* ignore */ }
+        wakeLock = null
+        running = false
+        LogStore.append(
+            this,
+            "SERVICE stopped (onDestroy) pid=${Process.myPid()} after $ticks ticks, wakelock was ${if (wasHeld) "held" else "not held"}"
+        )
+        super.onDestroy()
+    }
+
+    // ----- helpers -----
+
+    private fun f(x: Double): String = String.format(Locale.US, "%.1f", x)
+
+    private fun acquireWakeLockIfWanted(want: Boolean) {
+        if (!want) {
+            wakeLockMode = "OFF"
+            return
+        }
+        try {
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            val lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FleetPoC:diag")
+            lock.setReferenceCounted(false)
+            lock.acquire(WAKELOCK_TIMEOUT_MS)
+            wakeLock = lock
+            wakeLockMode = "ON"
+        } catch (e: Exception) {
+            wakeLockMode = "FAILED (${e.javaClass.simpleName})"
+        }
+    }
+
+    private fun registerEvents() {
+        try {
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_POWER_CONNECTED)
+                addAction(Intent.ACTION_POWER_DISCONNECTED)
+                addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
+                addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+                addAction(ACTION_LIGHT_IDLE)
+            }
+            ContextCompat.registerReceiver(this, eventReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+            receiverRegistered = true
+        } catch (e: Exception) {
+            LogStore.append(this, "SERVICE could not register event receiver: ${e.javaClass.simpleName}")
+        }
+    }
+
+    // isDeviceLightIdleMode() is looked up by name so a missing/hidden method gives "n/a" instead of a build error.
+    private fun lightIdle(pm: PowerManager): String {
+        return try {
+            pm.javaClass.getMethod("isDeviceLightIdleMode").invoke(pm).toString()
+        } catch (e: Exception) {
+            "n/a"
+        }
+    }
+
+    private fun bucket(): String {
+        return try {
+            val usm = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+            when (val b = usm.appStandbyBucket) {
+                5 -> "EXEMPTED"
+                10 -> "ACTIVE"
+                20 -> "WORKING_SET"
+                30 -> "FREQUENT"
+                40 -> "RARE"
+                45 -> "RESTRICTED"
+                50 -> "NEVER"
+                else -> "b$b"
+            }
+        } catch (e: Exception) {
+            "err"
+        }
+    }
+
+    private fun bgRestricted(): String {
+        return try {
+            (getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).isBackgroundRestricted.toString()
+        } catch (e: Exception) {
+            "err"
+        }
+    }
+
+    private fun showForegroundNotification() {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, "FleetPoC service", NotificationManager.IMPORTANCE_LOW)
+        )
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("FleetPoC service running")
+            .setContentText("Diagnostic test $BUILD: writes a log line every minute")
+            .setOngoing(true)
+            .setContentIntent(open)
+            .build()
+
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+    }
+}
